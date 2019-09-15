@@ -1,6 +1,6 @@
 # Welcome to the Simplify.Web wiki
 
-![Simplify](https://raw.githubusercontent.com/SimplifyNet/Simplify.Web/master/Images/IconMedium.png)
+![Simplify](https://raw.githubusercontent.com/SimplifyNet/Images/master/LogoWeb128x128.png)
 
 You can find documentation at the right sidebar.
 
