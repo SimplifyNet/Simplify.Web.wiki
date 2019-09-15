@@ -1,0 +1,19 @@
+# Language manager
+
+`LanguageManager` is a class which provides current language info, functionality to change current request/user language.
+
+## Properties and methods
+
+* `Language` - current request language;
+* `SetCookieLanguage("en")` - creates cookie language variable, which will be used on next requests and will set user request language;
+* `SetCurrentLanguage("en")` - sets language only for current request.
+
+## Logic of setting language by framework
+
+On begin request:
+
+1. Set language from cookie;
+1. If there is no cookie language and [Simplify.Web configuration](https://github.com/SimplifyNet/Simplify.Web/wiki/Simplify.Web-configuration) AcceptBrowserLanguage is true then browser language will be used;
+1. If browser language usage is disabled, then the default language from Simplify.Web configuration will be used instead.
+
+[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Environment) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Redirector)
