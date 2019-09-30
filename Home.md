@@ -4,4 +4,4 @@
 
 You can find documentation at the right sidebar.
 
-Documentation for v1.x available [here](https://github.com/SimplifyNet/Simplify.Web.1.x.Docs/wiki).
+Documentation for v1.x available [here](https://github.com/i4004/Simplify.Web.1.x.Docs/wiki).
