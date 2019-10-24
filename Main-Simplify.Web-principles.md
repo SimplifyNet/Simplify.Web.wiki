@@ -22,11 +22,11 @@
     * Inserts data from `DataCollector` class to it;
     * Sets Simplify.Web variables;
 6. Sends generated page to client.
-    * If controller returns `Redirect`, `Ajax`, `Json`, `StatusCode` responses then the 5 and 6 step will be skipped;
+    * If controller returns `Redirect`, `Content`, `Json`, `StatusCode` responses then the 5 and 6 step will be skipped;
     * If current request is a request for static file and it is available for process (exists), then it will be processed by static files request handler and the 2 step and above will be skipped. This behavior can be changed depending on how you setup your application. For example, you can enable Kestrel or IIS static files handler, then Simplify.Web will not process static files.
 
 ## Simplify.Web as an API backend
 
-If all you controllers will use only non-template responses (such as `Json`, `Ajax`, `StatusCode`, `Redirect` etc.) then templating engine (and all required files fot that, such as `Master.tpl`) can be skipped completely.
+If all you controllers will use only non-template responses (such as `Json`, `Content`, `StatusCode`, `Redirect` etc.) then templating engine (and all required files fot that, such as `Master.tpl`) can be skipped completely.
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Getting-started) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-basics)

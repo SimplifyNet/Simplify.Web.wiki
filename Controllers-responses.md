@@ -78,20 +78,20 @@ public override ControllerResponse Invoke()
 }
 ```
 
-## Ajax
+## Content
 
 Sends a string to a client and HTML page will not be generated.
 
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new Ajax("Some string");
+    return new Content("Some string");
 }
 ```
 
 ## StatusCode
 
-Same as `Ajax` response, just semantically different. You can clearly specify the HTTP response status code with optional response.
+Same as `Content` response, just semantically different. You can clearly specify the HTTP response status code with optional response.
 
 ```csharp
 public override ControllerResponse Invoke()
