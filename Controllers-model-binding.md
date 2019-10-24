@@ -109,6 +109,12 @@ public class LoginViewModel
 }
 ```
 
+### Custom validation attributes
+
+You can create your custom validation attribute by inheriting from `Simplify.Web.Model.Validation.Attributes.ValidationAttribute`
+
+For validation, in overloaded `Validate` method you show throw exception in case of `object value` parameter is invalid.
+
 [Full example](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Examples/Simplify.Web.Examples.SelfHosted)
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-properties) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Views-basics)
