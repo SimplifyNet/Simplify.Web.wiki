@@ -73,6 +73,42 @@ Available properties validation attributes by default:
 * `[EMailAttribute(2)]` - string property should be a valid e-mail address;
 * `[Regex(^[a-zA-Z]+$)]` - string property should match specified regular expression;
 
+### Custom validation attributes error message
+
+All validation attributes specified above support custom error message, both directly from string table or just by specifying some string.
+
+When specifying custom error message, by default it will try to load string from `StringTable`, by it is label ID, for example:
+
+#### The model
+
+```csharp
+public class LoginViewModel
+{
+    [Required("NotifyUserNameIsRequired")]
+    public string UserName { get; set; }
+}
+```
+
+#### The default `StringTable.en.xml` from App_Data
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+
+<items>
+    <item name="NotifyUserNameIsRequired" value="User name is required" />
+</items>
+```
+
+If you want to specify error message without `StringTable` you should set second attribute parameter `isMessageFromStringTable` to false, for example:
+
+```csharp
+public class LoginViewModel
+{
+    [Required("User name is required", false)]
+    public string UserName { get; set; }
+}
+```
+
 [Full example](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Examples/Simplify.Web.Examples.SelfHosted)
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-properties) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Views-basics)
