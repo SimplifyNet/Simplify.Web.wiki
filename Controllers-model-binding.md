@@ -115,6 +115,6 @@ You can create your custom validation attribute by inheriting from `Simplify.Web
 
 For validation, in overloaded `Validate` method you show throw exception in case of `object value` parameter is invalid.
 
-[Full example](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Examples/Simplify.Web.Examples.SelfHosted)
+[Full example](https://github.com/SimplifyNet/Simplify.Web/tree/master/src/SampleApps/SampleApp.Classic)
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-properties) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Views-basics)
