@@ -2,21 +2,36 @@
 
 You can create your custom controller response by deriving from `ControllerResponse` base class and implementing `Process` method.
 
-## Example
+## Recommended asynchronous example
 
 ```csharp
 public class MyControllerResponse : ControllerResponse
 {
-    public override ControllerResponseResult Process()
+    public override async Task<ControllerResponseResult> Process()
     {
         // Do your response action
+        /// await ....
 
         return ControllerResponseResult.Default;
     }
 }
 ```
 
-* When a controller will return your controller response then `Process` method will be called by framework after controller execution, or on async controllers responses execution (if your controller was an async controller);
+## Synchronous example
+
+```csharp
+public class MyControllerResponse : ControllerResponse
+{
+    public override Task<ControllerResponseResult> Process()
+    {
+        // Do your response action
+
+        return Task.FromResult(ControllerResponseResult.Default);
+    }
+}
+```
+
+* When a controller will return your controller response then `Process` method will be called by framework after controller execution,;
 * `ControllerResponse` has the same properties like `Controller` base class to access Simplify.Web modules like `DataCollector` or `WebContext`, you can use them to do your actions;
 * Additional module available to controller response is `ResponseWriter`, this module provides writing to HTTP response;
 * `Process` method should return one of `ControllerResponseResult` enum types:

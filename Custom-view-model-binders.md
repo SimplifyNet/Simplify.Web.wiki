@@ -1,6 +1,6 @@
 # Custom view model binders
 
-To use custom model view binder you should register it using `HttpModelHandler.RegisterModelBinder`, it will be added to binders pipeline.
+To use custom model view binder you should register it using `HttpModelHandler.RegisterModelBinder`, it will be added to binders pipeline, and register it in IOC container: `DIContainer.Current.Register<MyModelBinder>`.
 
 ```csharp
 public class Startup
@@ -13,6 +13,15 @@ public class Startup
 
         app.UseSimplifyWeb();
     }
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        ...
+
+        DIContainer.Current.Register<MyModelBinder>(LifetimeType.Singleton);
+
+        ...
+    }
 }
 ```
 
@@ -21,9 +30,12 @@ Binder should be deriver from `IModelBinder` interface.
 ```csharp
 public class MyModelBinder : IModelBinder
 {
-    public void Bind<T>(ModelBinderEventArgs<T> args)
+    public Task BindAsync<T>(ModelBinderEventArgs<T> args)
     {
         // deserialization logic
+
+        args.SetModel(/* set deserialized model here to use by controllers */);
+
     }
 }
 ```

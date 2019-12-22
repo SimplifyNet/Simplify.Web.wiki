@@ -15,6 +15,15 @@ public class Startup
 
         app.UseSimplifyWeb();
     }
+
+    public void ConfigureServices(IServiceCollection services)
+    {
+        ...
+
+        DIContainer.Current.Register<MyModelValidator>(LifetimeType.Singleton);
+
+        ...
+    }
 }
 ```
 

@@ -4,10 +4,7 @@ Simplify.Web has 4 types of controllers base classes:
 
 * `Controller` - general controller, processes HTTP request;
 * `AsyncController` - the same as `Controller` class, but can process request asynchronously (can contain await operations and return Task);
-* `Controller<T>` - the same as `Controller` class, but can get view model from HTTP request;
-* `T` - is a type of view model;
-* View model can be accessed via controller `T Model` property;
-* View model will be parsed from request only on `T Model` first access.
+* `Controller<T>` - the same as `Controller` class, but can get view model from HTTP request (`T` - is a type of view model);
 * `AsyncController<T>` - the same as `Controller<T>` but can process request asynchronously.
 
 ## The controller structure
@@ -93,9 +90,6 @@ public class NavbarController : AsyncController
     }
 }
 ```
-
-1. After calling `await TemplateFactory.LoadAsync("Navbar")` method execution will be passed to an another controller (which also can handle current request) and they will be executed in parallel;
-1. At the end of the execution of all controllers for the current request controller responses will be processed for each async controller (sync controllers responses is processed immediately after `Invoke` method finishes its execution).
 
 ### Accessing a views
 

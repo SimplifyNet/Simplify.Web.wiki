@@ -1,7 +1,12 @@
 # Controllers model binding
 
-View model can be serialized from a HTTP GET request query string or a POST data and then used in the controller.
-To do this, you should use `Controller<T>` or `AsyncController<T>` base classes for your controller, and then specify a model type in type parameter `T`.
+View model is an object parsed from request body (for example, JSON string) or query string.
+
+* View model can be accessed via controller `T Model` property;
+* To access view model asynchronously, first, you should call `ReadModelAsync` method, otherwise model wil be accessed synchronously on first `T Model` access.
+* View model will be parsed from request only on first `ReadModelAsync` call or on `T Model` first access.
+
+To do work with view models, you should use `Controller<T>` or `AsyncController<T>` base classes for your controller, and then specify a model type in type parameter `T`.
 
 ## Example
 
@@ -23,11 +28,13 @@ public class LoginViewModel
 ### Controller
 
 ```csharp
-public class LoginController : Controller<LoginViewModel>
+public class LoginController : AsyncController<LoginViewModel>
 {
-    public override ControllerResponse Invoke()
+    public override async Task<ControllerResponse> Invoke()
     {
-        // Accessing serialized model
+        await ReadModelAsync();
+
+     // Accessing serialized model
         if (Model.Password == ... && Model.UserName == ...)
         {
             ...
@@ -49,7 +56,7 @@ public class LoginController : Controller<LoginViewModel>
 </form>
 ```
 
-*Note, what model serialization and validation will be executed only on the `Model` property first access.*
+*Note, what model serialization and validation will be executed only on `ReadModelAsync` first call or `Model` property first access.*
 
 By default view model will be serialized from the HTTP GET query string or the HTTP POST form data (depending on current request method).
 For a JSON type of data you can use [JSON serializer](https://github.com/SimplifyNet/Simplify.Web.Json).
