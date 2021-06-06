@@ -52,6 +52,9 @@ To configure, just simply create `SimplifyWebSettings` section in your config fi
         // Indicates what exception details should not be shown in case when framework catches and displays any exception (default value is: false)
         "HideExceptionDetails": true,
 
+        // Indicates whether Simplify.Web HTTP 500 error page should be displayed in dark style (default value is: false)
+        "ErrorPageDarkStyle": true,
+
         // Enables HTML templates in-memory cache (default value is: false)
         "TemplatesMemoryCache": true,
 
