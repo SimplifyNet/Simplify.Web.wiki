@@ -12,6 +12,7 @@ dotnet new -i Simplify.Web.Templates
 | Api template | sweb.api |
 | Minimal template | sweb.minimal |
 | Windows service hosted api template | sweb.api.windowsservice |
+| Simplify.Scheduler hosted api template | sweb.api.scheduler   |
 
 Use the short name to create a project based on selected template:
 
