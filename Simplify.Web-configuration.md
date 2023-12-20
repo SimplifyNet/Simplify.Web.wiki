@@ -13,8 +13,11 @@ To configure, just simply create `SimplifyWebSettings` section in your config fi
         // Default web-site language (default value is: en)
         "DefaultLanguage": "en",
 
-        // Indicates what if no language is specified in cookie (by LanguageManager class), then a user browser language will be set as a current language for request (default value is: false)
-        "AcceptBrowserLanguage": true,
+        // Indicates that language from cookie should be applied for requests, if present (default value is: false)
+        "AcceptCookieLanguage": true,
+
+        // Indicates that language from HTTP header should be applied for requests, if present (default value is: false)
+        "AcceptHeaderLanguage": true,
 
         // Default HTML templates path (default value is: Templates)
         "DefaultTemplatesPath": "MyTemplates/Templates",
