@@ -39,7 +39,7 @@ Simplify.Web has 6 types of controllers base classes:
 * If it has `void` return type, then it means that controller is synchronous and don't need to return controller response;
 * If it has `Task` return type, then it means that controller is asynchronous and don't need to return controller response;
 * If it has `ControllerResponse` return type, then it means that controller wants to return controller response and it is synchronous;
-* If it has `Task<ControllerResponse></ControllerResponse>` return type, then it means that controller wants to return controller response and it is asynchronous;
+* If it has `Task<ControllerResponse>` return type, then it means that controller wants to return controller response and it is asynchronous;
 
 ## V2 controllers examples
 
