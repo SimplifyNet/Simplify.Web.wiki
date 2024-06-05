@@ -9,6 +9,7 @@ All controllers attributes can be found in `Simplify.Web.Attributes` namespace.
 * `[Delete("route expression")]` - indicates what controller handles only HTTP DELETE request with specified route expression;
 * `[Put("route expression")]` - indicates what controller handles only HTTP PUT request with specified route expression.
 * `[Patch("route expression")]` - indicates what controller handles only HTTP PATCH request with specified route expression.
+* `[Options("route expression")]` - indicates what controller handles only HTTP OPTIONS request with specified route expression.
 
 [Route expressions description](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-routing)
 
