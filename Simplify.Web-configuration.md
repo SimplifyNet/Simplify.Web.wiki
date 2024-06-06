@@ -68,7 +68,7 @@ To configure, just simply create `SimplifyWebSettings` section in your config fi
         "DisableFileReaderCache": true,
 
         // Enables the performance measurements (default value is: false).
-		"MeasurementsEnabled": true,
+        "MeasurementsEnabled": true,
 
         // Logs HTTP requests info to the console (default value is: false)
         "ConsoleTracing": true
