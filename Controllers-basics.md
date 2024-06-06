@@ -22,7 +22,7 @@ Simplify.Web has 6 types of controllers base classes:
   * Put template data to [DataCollector](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Modules/Data/DataCollector.cs) (main class for page HTML data collection);
   * Return some JSON data using `Json` response;
   * Redirect client to another page.
-* If controller does not have any attributes, then it will run on each HTTP request;
+* If a controller does not have any attributes, then it will run on each HTTP request;
 * To set controller for handling only specific action and request type you can use controller attributes from [Simplify.Web.Attributes](https://github.com/SimplifyNet/Simplify.Web/tree/master/src/Simplify.Web/Attributes) namespace.
 
 [Here](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-responses) is the list, description and examples of available controller responses.
@@ -91,7 +91,7 @@ public class SampleDataController(IUsersService service) : Controller2
 public class NavbarController :Controller2
 {
     public ControllerResponse Invoke() =>
-        return new InlineTpl("Navbar", TemplateFactory.Load("Navbar"));
+        return InlineTpl("Navbar", TemplateFactory.Load("Navbar"));
 }
 ```
 
@@ -130,7 +130,7 @@ public class SampleDataController : Controller
 public class NavbarController :Controller
 {
     public override ControllerResponse Invoke() =>
-        return new InlineTpl("Navbar", TemplateFactory.Load("Navbar"));
+        return InlineTpl("Navbar", TemplateFactory.Load("Navbar"));
 }
 ```
 
@@ -143,7 +143,7 @@ _This controller runs only on HTTP GET request with `about` action like: `http:/
 public class AboutController : Controller
 {
     public override ControllerResponse Invoke() =>
-        return new StaticTpl("Static/About");
+        return StaticTpl("Static/About");
 }
 ```
 
@@ -155,7 +155,7 @@ Async controllers must return `Task<ControllerResponse>` instead of just `Contro
 public class NavbarController : AsyncController
 {
     public async override Task<ControllerResponse> Invoke() =>
-        return new InlineTpl("Navbar", await TemplateFactory.LoadAsync("Navbar"));
+        return InlineTpl("Navbar", await TemplateFactory.LoadAsync("Navbar"));
 }
 ```
 

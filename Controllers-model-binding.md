@@ -1,12 +1,12 @@
 # Controllers model binding
 
-View model is an object parsed from request body (for example, JSON string) or query string.
+View model is an object parsed from the request body (for example, JSON string) or the query string.
 
 * View model can be accessed via controller `T Model` property;
 * To access view model asynchronously, first, you should call `ReadModelAsync` method, otherwise model wil be accessed synchronously on first `T Model` access.
 * View model will be parsed from request only on first `ReadModelAsync` call or on `T Model` first access.
 
-To do work with view models, you should use `Controller<T>` or `AsyncController<T>` base classes for your controller, and then specify a model type in type parameter `T`.
+To do work with the view models, you should use `Controller2<T>`, `Controller<T>` or `AsyncController<T>` base classes for your controller, and then specify a model type in the type parameter `T`.
 
 ## Example
 
@@ -56,7 +56,7 @@ public class LoginController : AsyncController<LoginViewModel>
 </form>
 ```
 
-*Note, what model serialization and validation will be executed only on `ReadModelAsync` first call or `Model` property first access.*
+*Note, that the model serialization and validation will be executed only on `ReadModelAsync` first call or `Model` property first access.*
 
 By default view model will be serialized from the HTTP GET query string or the HTTP POST form data (depending on current request method).
 For a JSON type of data you can use [JSON serializer](https://github.com/SimplifyNet/Simplify.Web.Json).
@@ -79,10 +79,13 @@ Available properties validation attributes by default:
 * `[MinLength(2)]` - specifies string property minimum length;
 * `[EMailAttribute(2)]` - string property should be a valid e-mail address;
 * `[Regex(^[a-zA-Z]+$)]` - string property should match specified regular expression;
+* `[Max(5)]` - specifies numerical property maximum value;
+* `[Min(5)]` - specifies numerical property minimum value;
+* `[Range(1, 5)]` - specifies numerical property rangle of allowed values;
 
 ### Custom validation attributes error message
 
-All validation attributes specified above support custom error message, both directly from string table or just by specifying some string.
+All validation attributes specified above supports custom error message, both directly from string table or just by specifying some string.
 
 When specifying custom error message, by default it will try to load string from `StringTable`, by it is label ID, for example:
 

@@ -1,9 +1,9 @@
 # Controllers properties
 
-In addition to [controllers responses](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-responses) you can work with framework via controller properties
+In addition to [controllers responses](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-responses) you can work with the framework via controller properties:
 
 * [RouteParameters](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-routing) - dynamic object for accessing parsed route path dynamic parts;
-* [Context](https://github.com/SimplifyNet/Simplify.Web/wiki/Web-context) - wrapper for Microsoft OWIN Context, Response, Request, query string, form data, properties to get current URLs;
+* [Context](https://github.com/SimplifyNet/Simplify.Web/wiki/Web-context) - wrapper for Microsoft Context, Response, Request, query string, form data, properties to get current URLs;
 * [DataCollector](https://github.com/SimplifyNet/Simplify.Web/wiki/Data-collector) - framework HTML page data collector;
 * [TemplateFactory](https://github.com/SimplifyNet/Simplify.Web/wiki/Template-factory) - HTML templates loader;
 * [StringTable](https://github.com/SimplifyNet/Simplify.Web/wiki/String-table) - dynamic object for accessing string table items;

@@ -11,7 +11,7 @@ Loads specified template and puts it to the data collector (template data will b
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new StaticTpl("Default");
+    return StaticTpl("Default");
 }
 ```
 
@@ -20,7 +20,7 @@ public override ControllerResponse Invoke()
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new StaticTpl("MyPageTemplate", StringTable.MyPageTitle);
+    return StaticTpl("MyPageTemplate", StringTable.MyPageTitle);
 }
 ```
 
@@ -31,21 +31,21 @@ Puts a string into the `MainContent` variable of the `DataCollector`.
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new Tpl("Some text");
+    return Tpl("Some text");
 }
 ```
 
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new Tpl("Some text", StringTable.MyPageTitle);
+    return Tpl("Some text", StringTable.MyPageTitle);
 }
 ```
 
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new Tpl(TemplateFactory.Load("MyPageTemplate").Get(), StringTable.MyPageTitle);
+    return Tpl(TemplateFactory.Load("MyPageTemplate").Get(), StringTable.MyPageTitle);
 }
 ```
 
@@ -56,7 +56,7 @@ The same as `Tpl`, but at first parameter you can specify exact `DataCollector` 
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new InlineTpl("LoginControl", TemplateFactory.Load("LoginControlTemplate").Get());
+    return InlineTpl("LoginControl", TemplateFactory.Load("LoginControlTemplate").Get());
 }
 ```
 
@@ -67,25 +67,25 @@ Redirects the client to an URL or by specifying a redirection type.
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new Redirect("http://somelink.com");
+    return Redirect("http://somelink.com");
 }
 ```
 
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new Redirect(RedirectionType.PreviousPage);
+    return Redirect(RedirectionType.PreviousPage);
 }
 ```
 
 ## Content
 
-Sends a string to a client and HTML page will not be generated.
+Sends a string to the client and HTML page will not be generated.
 
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new Content("Some string");
+    return Content("Some string");
 }
 ```
 
@@ -96,7 +96,7 @@ Same as `Content` response, just semantically different. You can clearly specify
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new StatusCode(204);
+    return StatusCode(204);
 }
 ```
 
@@ -107,7 +107,18 @@ Same as `StatusCode` with HTTP status code equals to 204.
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return new NoContent();
+    return NoContent();
+}
+```
+
+## Json
+
+Sends a JSON to the client and HTML page will not be generated.
+
+```csharp
+public override ControllerResponse Invoke()
+{
+    return Json();
 }
 ```
 

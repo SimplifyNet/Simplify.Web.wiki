@@ -26,13 +26,13 @@ If a current request path is matched controller's path and request method (GET, 
     }
 ```
 
-## Controller dynamic parts
+## Controller dynamic parts in v1 controllers
 
 In the controller routing you can specify a dynamic parts which will be parsed and converted to a variable, which then can be accessed via the controller property `RouteParameters`:
 
-`"/foo/{varname}"` or `"/foo/{varname:vartype}"`
+`"/foo/{var-name}"` or `"/foo/{var-name:var-type}"`
 
-`varname` - variable name, `vartype` variable type.
+`var-name` - variable name, `var-type` variable type.
 
 ### Example
 
@@ -49,9 +49,9 @@ In the controller routing you can specify a dynamic parts which will be parsed a
     }
 ```
 
-On request like "http://mywebsite.com/user/show/foouser", `currentUserName` variable will contain `foouser`.
+On request like "http://mywebsite.com/user/show/foouser", `currentUserName` variable will contain `foo-user`.
 
-## Specifying variable type
+## Specifying variable type in v1 controllers
 
 ```csharp
     [Get("/user/edit/{id:int}")]
@@ -67,6 +67,33 @@ On request like "http://mywebsite.com/user/show/foouser", `currentUserName` vari
 
 On request like "http://mywebsite.com/user/edit/15", `id` variable will contain `15` and will be of an integer type.
 
+## Controller dynamic parts in v2 controllers
+
+In the controller routing you can specify a dynamic parts which will be parsed and converted to a variable, which then can be accessed via the controller property `RouteParameters`:
+
+`"/foo/{var-name}"`
+
+`var-name` - variable name
+
+The respective route parameters values can be accessed via method parameters with the same name. The method parameter type will specify the respective route parameter type.
+
+The names of the parameters are case insensitive.
+
+### Example
+
+```csharp
+    [Get("/some-request/{foo}/{bar}/{test}")]
+    public class ExampleController : Controller2
+    {
+        public void Invoke(string foo, bool bar, int test)
+        {
+            ...
+        }
+    }
+```
+
+On request like "http://mywebsite.com/some-request/str/true/5", `foo` parameter will contain `str`, `bar` parameter will contain `true`, `test` parameter will contain `5`.
+
 ### Current supported variables types
 
 * `string`
@@ -80,7 +107,7 @@ On request like "http://mywebsite.com/user/edit/15", `id` variable will contain 
 
 If the variables type is not specified, then it will be parsed as a `string`.
 
-If the variable type is not matched with an actual value, for example, controller path is `"/user/edit/{id:int}"`, actual URL is `"http://mywebsite.com/user/edit/foo"`, then a controller with Http404 attribute will be executed (or HTTP 404 error returned to a client).
+If the variable type is not matched with an actual value, for example, controller path is `"/user/edit/{id:int}"`, actual URL is `"http://mywebsite.com/user/edit/foo"`, then a controller with Http404 attribute will be executed (or HTTP 404 error returned to the client).
 
 You can specify multiple dynamic parts in any ways:
 

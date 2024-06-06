@@ -6,26 +6,21 @@ Each Simplify.Web framework class is replaceable, you can create your implementa
 
 Some Simplify.Web classes by default registered using general register method of IOC container without custom creation. For that classes your can just simply set a type.
 
-### For example, if you want to use your custom page processor
+### For example, if you want to use your custom page generator as a decorator to existing generator
 
 #### First, you create your class which you want to use
 
 ```csharp
-public class MyPageProcessor : IPageProcessor
+public class MyPageGenerator(IPageGenerator baseGenerator) : IPageGenerator
 {
-    private readonly PageProcessor _pp;
+	public string Generate(IDataCollector dataCollector)
+	{
+		var result = baseGenerator.Generate(dataCollector);
 
-    public MyPageProcessor(IPageBuilder pageBuilder, IResponseWriter responseWriter, IRedirector redirector)
-    {
-        _pp = new PageProcessor(pageBuilder, responseWriter, redirector);
-    }
+		// Your custom code
 
-    public Task ProcessPage(IDIContainerProvider containerProvider, IOwinContext context)
-    {
-        // some custom code
-
-        return _pp.ProcessPage(containerProvider, context);
-    }
+		return result;
+	}
 }
 ```
 
@@ -34,55 +29,31 @@ public class MyPageProcessor : IPageProcessor
 ```csharp
 public class MyBootstrapper : BaseBootstrapper
 {
-    public MyBootstrapper()
-    {
-        // Setting type of your page processor
-        SetPageProcessorType<MyPageProcessor>();
-    }
+	public override void RegisterPageGenerator()
+	{
+		BootstrapperFactory.ContainerProvider.Register<PageGenerator>();
+
+		BootstrapperFactory.ContainerProvider.Register<IPageGenerator>(r => new MyPageGenerator(r.Resolve<PageGenerator>));
+
+	}
 }
 ```
 
 * `MyBootstrapper` class will be loaded by framework automatically when framework starts.
 
-## Types with complex constructor registration
+### Another way of overriding an internal type registrations
 
-Some Simplify.Web types created only by register delegate of IOC container, for example, `Environment`:
-
-```csharp
-public virtual void RegisterEnvironment()
-{
-    DIContainer.Current.Register<IEnvironment>(
-        p => new Environment(AppDomain.CurrentDomain.BaseDirectory, p.Resolve<ISimplifyWebSettings>()));
-}
-```
-
-For such king of classes you should override respective Register method (you can do the same for basic Simplify.Web types also).
-
-### Example
-
-Your custom `Environment`:
+You can override an internal type by using `RegisterSimplifyWeb` override parameter:
 
 ```csharp
-public class MyEnvironment : IEnvironment
+.RegisterSimplifyWeb(registrationsOverride: x =>
 {
-    public MyEnvironment()
+    x.OverridePageGenerator(r =>
     {
-    }
-
-    ...
-}
-```
-
-### Registration override
-
-```csharp
-public class MyBootstrapper : BaseBootstrapper
-{
-    public override void RegisterEnvironment()
-    {
-        DIContainer.Current.Register<IEnvironment, MyEnvironment>();
-    }
-}
+        r.Register<PageGenerator>();
+        r.Register<IPageGenerator>(r => new MyPageGenerator(r.Resolve<PageGenerator>));
+    });
+})
 ```
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Dependency-Injection) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Custom-controller-response)
