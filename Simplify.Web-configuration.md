@@ -40,11 +40,11 @@ To configure, just simply create `SimplifyWebSettings` section in your config fi
         // Data path (default value is: App_Data)
         "DataPath": "App_Data",
 
-       // Indicates whether Simplify.Web static files processing is enabled or controllers requests should be processed only (default value is: true)
+       // Indicates whether Simplify.Web static files processing is enabled or controllers requests should be processed only (default value is: false)
         "StaticFilesEnabled": true,
 
         // Allowed static files paths (default value is: styles, scripts, images, content, fonts)
-        "StaticFilesPaths": "Content, Scripts, Images",
+        "StaticFilesPaths": "content, scripts, images",
 
         // String table files (default value is: StringTable.xml)
         "StringTableFiles": "Titles.xml, Messages.xml",
@@ -66,6 +66,9 @@ To configure, just simply create `SimplifyWebSettings` section in your config fi
 
         // Globally disables file read caching (default value is: false)
         "DisableFileReaderCache": true,
+
+        // Enables the performance measurements (default value is: false).
+		"MeasurementsEnabled": true,
 
         // Logs HTTP requests info to the console (default value is: false)
         "ConsoleTracing": true
