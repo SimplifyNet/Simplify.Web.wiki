@@ -14,16 +14,16 @@ If a current request path is matched controller's path and request method (GET, 
 ### Multiple routes example
 
 ```csharp
-    // Controller will process both HTTP GET and POST request with "/foo" path
-    [Get("foo")]
-    [Post("foo")]
-    public class FooController : Controller
-    {
-        public override ControllerResponse Invoke()
-        {
-            return StaticTpl("Foo");
-        }
-    }
+// Controller will process both HTTP GET and POST request with "/foo" path
+[Get("foo")]
+[Post("foo")]
+public class FooController : Controller
+{
+	public override ControllerResponse Invoke()
+	{
+		return StaticTpl("Foo");
+	}
+}
 ```
 
 ## Controller dynamic parts in v1 controllers
@@ -37,16 +37,16 @@ In the controller routing you can specify a dynamic parts which will be parsed a
 ### Example
 
 ```csharp
-    [Get("/user/show/{userName}")]
-    public class EditUserController : Controller
-    {
-        public override ControllerResponse Invoke()
-        {
-            // Getting parsed user name
-            var currentUserName = RouteParameters.userName;
-            ...
-        }
-    }
+[Get("/user/show/{userName}")]
+public class EditUserController : Controller
+{
+	public override ControllerResponse Invoke()
+	{
+		// Getting parsed user name
+		var currentUserName = RouteParameters.userName;
+		...
+	}
+}
 ```
 
 On request like "http://mywebsite.com/user/show/foouser", `currentUserName` variable will contain `foo-user`.
@@ -54,15 +54,15 @@ On request like "http://mywebsite.com/user/show/foouser", `currentUserName` vari
 ## Specifying variable type in v1 controllers
 
 ```csharp
-    [Get("/user/edit/{id:int}")]
-    public class EditUserController : Controller
-    {
-        public override ControllerResponse Invoke()
-        {
-            var id = RouteParameters.id;
-            ...
-        }
-    }
+[Get("/user/edit/{id:int}")]
+public class EditUserController : Controller
+{
+	public override ControllerResponse Invoke()
+	{
+		var id = RouteParameters.id;
+		...
+	}
+}
 ```
 
 On request like "http://mywebsite.com/user/edit/15", `id` variable will contain `15` and will be of an integer type.
@@ -82,14 +82,14 @@ The names of the parameters are case insensitive.
 ### Example
 
 ```csharp
-    [Get("/some-request/{foo}/{bar}/{test}")]
-    public class ExampleController : Controller2
-    {
-        public void Invoke(string foo, bool bar, int test)
-        {
-            ...
-        }
-    }
+[Get("/some-request/{foo}/{bar}/{test}")]
+public class ExampleController : Controller2
+{
+	public void Invoke(string foo, bool bar, int test)
+	{
+		...
+	}
+}
 ```
 
 On request like "http://mywebsite.com/some-request/str/true/5", `foo` parameter will contain `str`, `bar` parameter will contain `true`, `test` parameter will contain `5`.
