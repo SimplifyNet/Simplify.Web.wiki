@@ -32,6 +32,11 @@ public class MyModelBinder : IModelBinder
 {
     public Task BindAsync<T>(ModelBinderEventArgs<T> args)
     {
+		// Checking binder applicability
+
+        if (args.Context.Request.ContentType == null || !args.Context.Request.ContentType.Contains("required mime type"))
+			return;
+
         // deserialization logic
 
         args.SetModel(/* set deserialized model here to use by controllers */);
@@ -43,17 +48,8 @@ public class MyModelBinder : IModelBinder
 If you just want to use your binder without default binders, then you should clear binders list first.
 
 ```csharp
-public class Startup
-{
-    public void Configuration(IAppBuilder app)
-    {
-        ...
-        HttpModelHandler.ModelBindersTypes.Clear();
-        HttpModelHandler.RegisterModelBinder<MyModelBinder>();
-
-        app.UseSimplifyWeb();
-    }
-}
+HttpModelHandler.ModelBindersTypes.Clear();
+HttpModelHandler.RegisterModelBinder<MyModelBinder>();
 ```
 
 One example of custom model binder is [JsonModelBinder](https://github.com/SimplifyNet/Simplify.Web.Json/blob/master/Simplify.Web.Json/ModelBinding/Binders/JsonModelBinder.cs).

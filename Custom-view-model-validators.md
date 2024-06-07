@@ -1,30 +1,13 @@
 # Custom view model validators
 
-The model validators are working the same as binders.
+Model validators work in the same way as binders.
 
 To use custom model validator you should register it using `HttpModelHandler.RegisterModelValidator`, it will be added to validators pipeline.
 
 ```csharp
-public class Startup
-{
-    public void Configuration(IAppBuilder app)
-    {
-        ...
+HttpModelHandler.RegisterModelValidator<MyModelValidator>();
 
-        HttpModelHandler.RegisterModelValidator<MyModelValidator>();
-
-        app.UseSimplifyWeb();
-    }
-
-    public void ConfigureServices(IServiceCollection services)
-    {
-        ...
-
-        DIContainer.Current.Register<MyModelValidator>(LifetimeType.Singleton);
-
-        ...
-    }
-}
+DIContainer.Current.Register<MyModelValidator>(LifetimeType.Singleton);
 ```
 
 Validator should be deriver from `IModelValidator` interface.
@@ -42,16 +25,8 @@ public class MyModelValidator : IModelValidator
 If you just want to use your validator without default validators, then you should clear validators list first.
 
 ```csharp
-public class Startup
-{
-    public void Configuration(IAppBuilder app)
-    {
-        ...
-        HttpModelHandler.ModelValidatorsTypes.Clear();
-        HttpModelHandler.RegisterModelValidator<MyModelValidator>();
-
-        app.UseSimplifyWeb();
-    }
+HttpModelHandler.ModelValidatorsTypes.Clear();
+HttpModelHandler.RegisterModelValidator<MyModelValidator>();
 }
 ```
 
