@@ -1,6 +1,6 @@
 # Lists generator
 
-`ListsGenerator` is a class for HTML `select` control generation. It can generate lists of numbers, years, moths, etc.
+`ListsGenerator` is the class for HTML `select` control generation. It can generate lists of numbers, years, moths, etc.
 
 ## Example
 

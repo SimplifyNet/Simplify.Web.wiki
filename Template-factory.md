@@ -1,6 +1,6 @@
 # Template factory
 
-`TemplateFactory` is a class for loading HTML templates.
+`TemplateFactory` is the class for loading HTML templates.
 
 * You can load templates by `Load("template name")` or `LoadAsync("template name")` methods;
 * Templates loads from specified templates folder in [Simplify.Web configuration](https://github.com/SimplifyNet/Simplify.Web/wiki/Simplify.Web-configuration) or from current assembly (this option can also be enabled in [Simplify.Web configuration](https://github.com/SimplifyNet/Simplify.Web/wiki/Simplify.Web-configuration));

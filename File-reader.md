@@ -1,6 +1,6 @@
 # File reader
 
-`FileReader` is a class for loading localizable text files from data folder specified in [Simplify.Web configuration](https://github.com/SimplifyNet/Simplify.Web/wiki/Simplify.Web-configuration).
+`FileReader` is the class for loading localizable text files from data folder specified in [Simplify.Web configuration](https://github.com/SimplifyNet/Simplify.Web/wiki/Simplify.Web-configuration).
 
 * File name should contain language prefix, for example, if you loading file `Menu.xml`, then it should be named `Menu.{language}.xml` in data folder;
 * File will be loaded for current language, if current language file does not exist, then the file for default language will be loaded.

@@ -3,13 +3,13 @@
 ## Uses [MVC pattern](https://en.wikipedia.org/wiki/Model-view-controller)
 
 * It has controllers (which processes HTTP request);
-* Views (which generates page content (not needed for small pages, because [StaticTpl](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Responses/StaticTpl.cs) controller response or [Tpl](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Responses/Tpl.cs) controller response can be used)); Or just view model classes used by API controllers to generate JSON responses or create a view models from JSON requests;
+* Views (which generates page content (not needed for small pages, because [StaticTpl](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Responses/StaticTpl.cs) controller response or [Tpl](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Responses/Tpl.cs) controller response can be used). Or just view model classes used by API controllers to generate JSON responses or create a view models from JSON requests;
 * Model - your entity classes.
 
 ## Uses [MVVM pattern](https://en.wikipedia.org/wiki/Model_View_ViewModel)
 
-* Controllers can create view model based on HTTP request using `Controller<T>` And `AsyncController<T>` controllers base classes and `Model` property in them;
-* Can serialize view model to HTTP response body.
+* Controllers can create view model based on HTTP request using `Controller<T>`, `Controller2<T>` and `AsyncController<T>` controllers base classes and `Model` property in them;
+* Can serialize view model to the HTTP response body.
 
 ## Simplify.Web pipeline
 

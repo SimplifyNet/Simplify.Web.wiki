@@ -1,6 +1,6 @@
 # Redirector
 
-`Redirector` is a class which providers a client redirection.
+`Redirector` is the class which providers a client redirection.
 
 You can redirect client to a specified URL or by specifying a redirection type.
 
