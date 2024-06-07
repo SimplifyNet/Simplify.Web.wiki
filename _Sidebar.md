@@ -26,6 +26,7 @@
 1. [[File reader]]
 1. [[Web context]]
 1. [[Environment]]
+1. [[Dynamic environment]]
 1. [[Language manager]]
 1. [[Redirector]]
 1. **HTML**
