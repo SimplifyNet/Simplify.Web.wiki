@@ -64,6 +64,9 @@ To configure, just simply create `SimplifyWebSettings` section in your config fi
         // Enables string table in-memory cache (default value is: false)
         "StringTableMemoryCache": true,
 
+        // Enables static files in-memory cache (default value is: false)
+        "StaticFilesMemoryCache": true,
+
         // Globally disables file read caching (default value is: false)
         "DisableFileReaderCache": true,
 
