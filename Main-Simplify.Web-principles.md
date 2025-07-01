@@ -29,6 +29,6 @@
 
 ## Simplify.Web as an API backend
 
-If all you controllers will use only non-template responses (such as `Json`, `Content`, `StatusCode`, `Redirect` etc.) then templating engine (and all required files fot that, such as `Master.tpl`) can be skipped completely.
+If all your controllers will use only non-template responses (such as `Json`, `Content`, `StatusCode`, `Redirect` etc.) then templating engine (and all required files fot that, such as `Master.tpl`) can be skipped completely.
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Getting-started) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-basics)
