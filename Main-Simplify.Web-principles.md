@@ -22,8 +22,10 @@
     * Inserts data from `DataCollector` class to it;
     * Sets Simplify.Web variables;
 6. Sends generated page to client.
-    * If controller returns `Redirect`, `Content`, `Json`, `StatusCode` responses then the 5 and 6 step will be skipped;
-    * If current request is a request for static file and it is available for process (exists), then it will be processed by static files request handler and the 2 step and above will be skipped. This behavior can be changed depending on how you setup your application. For example, you can enable Kestrel or IIS static files handler, then Simplify.Web will not process static files.
+
+
+* If controller returns `Redirect`, `Content`, `Json`, `StatusCode` responses then the 5 and 6 step will be skipped;
+* If current request is a request for static file and it is available for process (exists), then it will be processed by static files request handler and the 2 step and above will be skipped. This behavior can be changed depending on how you setup your application. For example, you can enable Kestrel or IIS static files handler, then Simplify.Web will not process static files.
 
 ## Simplify.Web as an API backend
 
