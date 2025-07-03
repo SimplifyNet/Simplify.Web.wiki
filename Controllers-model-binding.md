@@ -1,12 +1,12 @@
 # Controllers model binding
 
-View model is an object parsed from the request body (for example, JSON string) or the query string.
+A view model is an object parsed from the request body (for example, a JSON string) or the query string.
 
-* View model can be accessed via controller `T Model` property;
-* To access view model asynchronously, first, you should call `ReadModelAsync` method, otherwise model wil be accessed synchronously on first `T Model` access.
-* View model will be parsed from request only on first `ReadModelAsync` call or on `T Model` first access.
+* The view model can be accessed via the controller's `T Model` property;
+* To access the view model asynchronously, first, you should call the `ReadModelAsync` method; otherwise, the model will be accessed synchronously on the first `T Model` access.
+* The view model will be parsed from the request only on the first `ReadModelAsync` call or on the first `T Model` access.
 
-To do work with the view models, you should use `Controller2<T>`, `Controller<T>` or `AsyncController<T>` base classes for your controller, and then specify a model type in the type parameter `T`.
+To work with view models, you should use `Controller2<T>`, `Controller<T>`, or `AsyncController<T>` base classes for your controller, and then specify a model type in the type parameter `T`.
 
 ## Example
 
@@ -34,7 +34,7 @@ public class LoginController : AsyncController<LoginViewModel>
     {
         await ReadModelAsync();
 
-     // Accessing serialized model
+        // Accessing serialized model
         if (Model.Password == ... && Model.UserName == ...)
         {
             ...
@@ -56,38 +56,38 @@ public class LoginController : AsyncController<LoginViewModel>
 </form>
 ```
 
-*Note, that the model serialization and validation will be executed only on `ReadModelAsync` first call or `Model` property first access.*
+*Note that the model serialization and validation will be executed only on the first `ReadModelAsync` call or `Model` property access.*
 
-By default view model will be serialized from the HTTP GET query string or the HTTP POST form data (depending on current request method).
-For a JSON type of data you can use [JSON serializer](https://github.com/SimplifyNet/Simplify.Web.Json).
+By default, the view model will be serialized from the HTTP GET query string or the HTTP POST form data (depending on the current request method).
+For a JSON type of data, you can use the [JSON serializer](https://github.com/SimplifyNet/Simplify.Web.Json).
 
-### Properties types
+### Property types
 
-Supported view model properties types by default: `string`, `bool`, `bool?`, `int`, `int?`, `decimal`, `decimal?`, `DateTime`, `DateTime?`, `long`, `long?`.
+Supported view model property types by default: `string`, `bool`, `bool?`, `int`, `int?`, `decimal`, `decimal?`, `DateTime`, `DateTime?`, `long`, `long?`.
 
-For `DateTime` serialization you can use `DateTimeFormat` attribute.
-By this attribute you can specify the `DateTime` source data format, for example: `[DateTimeFormat("dd.MM.yyyy Hh:mm")]`
+For `DateTime` serialization, you can use the `DateTimeFormat` attribute.
+With this attribute, you can specify the `DateTime` source data format, for example: `[DateTimeFormat("dd.MM.yyyy Hh:mm")]`
 
-### Properties validation
+### Property validation
 
-All validation attributes can be found in `Simplify.Web.ModelBinding.Attributes` namespace;
+All validation attributes can be found in the `Simplify.Web.ModelBinding.Attributes` namespace.
 
-Available properties validation attributes by default:
+Available property validation attributes by default:
 
-* `[Required]` - indicates what field is a required field (can be set for any supported field types);
+* `[Required]` - indicates that the field is required (can be set for any supported field types);
 * `[MaxLength(5)]` - specifies string property maximum length;
 * `[MinLength(2)]` - specifies string property minimum length;
 * `[EMailAttribute(2)]` - string property should be a valid e-mail address;
-* `[Regex(^[a-zA-Z]+$)]` - string property should match specified regular expression;
+* `[Regex(^[a-zA-Z]+$)]` - string property should match the specified regular expression;
 * `[Max(5)]` - specifies numerical property maximum value;
 * `[Min(5)]` - specifies numerical property minimum value;
-* `[Range(1, 5)]` - specifies numerical property rangle of allowed values;
+* `[Range(1, 5)]` - specifies numerical property range of allowed values;
 
-### Custom validation attributes error message
+### Custom validation attribute error messages
 
-All validation attributes specified above supports custom error message, both directly from string table or just by specifying some string.
+All validation attributes specified above support custom error messages, either directly from the string table or by specifying a string.
 
-When specifying custom error message, by default it will try to load string from `StringTable`, by it is label ID, for example:
+When specifying a custom error message, by default it will try to load the string from `StringTable` by its label ID, for example:
 
 #### The model
 
@@ -109,7 +109,7 @@ public class LoginViewModel
 </items>
 ```
 
-If you want to specify error message without `StringTable` you should set second attribute parameter `isMessageFromStringTable` to false, for example:
+If you want to specify an error message without `StringTable`, you should set the second attribute parameter `isMessageFromStringTable` to false, for example:
 
 ```csharp
 public class LoginViewModel
@@ -121,9 +121,9 @@ public class LoginViewModel
 
 ### Custom validation attributes
 
-You can create your custom validation attribute by inheriting from `Simplify.Web.Model.Validation.Attributes.ValidationAttribute`
+You can create your own custom validation attribute by inheriting from `Simplify.Web.Model.Validation.Attributes.ValidationAttribute`.
 
-For validation, in overloaded `Validate` method you show throw exception in case of `object value` parameter is invalid.
+For validation, in the overridden `Validate` method, you should throw an exception if the `object value` parameter is invalid.
 
 [Full example](https://github.com/SimplifyNet/Simplify.Web/tree/master/src/SampleApps/SampleApp.Classic)
 

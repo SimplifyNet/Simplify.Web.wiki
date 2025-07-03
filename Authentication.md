@@ -1,6 +1,6 @@
 # Authentication
 
-Simplify.Web uses default Microsoft.AspNetCore.Authentication modules .
+Simplify.Web uses the default Microsoft.AspNetCore.Authentication modules.
 
 ## Example of using cookie authentication
 
