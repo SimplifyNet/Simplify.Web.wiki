@@ -159,7 +159,7 @@ public override ControllerResponse Invoke()
 
 ## Json
 
-Json response live in it's own [repository](https://github.com/SimplifyNet/Simplify.Web.Json)
+There are two types of JSON Responses: [built-in](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Responses/Json.cs) using `System.Text.Json` and external, using `Newtonsoft.Json`, there external version live in it's own [repository](https://github.com/SimplifyNet/Simplify.Web.Json)
 
 ## Aliases
 

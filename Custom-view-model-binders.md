@@ -52,6 +52,6 @@ HttpModelHandler.ModelBindersTypes.Clear();
 HttpModelHandler.RegisterModelBinder<MyModelBinder>();
 ```
 
-One example of custom model binder is [JsonModelBinder](https://github.com/SimplifyNet/Simplify.Web.Json/blob/master/Simplify.Web.Json/ModelBinding/Binders/JsonModelBinder.cs).
+One example of custom model binder is [JsonModelBinder](https://github.com/SimplifyNet/Simplify.Web.Json/blob/master/src/Simplify.Web.Json/Model/Binding/JsonModelBinder.cs).
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Authentication) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Custom-view-model-validators)
