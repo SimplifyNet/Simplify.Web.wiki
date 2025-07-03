@@ -21,30 +21,30 @@
 ## Modules
 
 1. [[Template factory]]
-1. [[Data collector]]
-1. [[String table]]
-1. [[File reader]]
-1. [[Web context]]
-1. [[Environment]]
-1. [[Dynamic environment]]
-1. [[Language manager]]
-1. [[Redirector]]
-1. **HTML**
+2. [[Data collector]]
+3. [[String table]]
+4. [[File reader]]
+5. [[Web context]]
+6. [[Environment]]
+7. [[Dynamic environment]]
+8. [[Language manager]]
+9. [[Redirector]]
+10. **HTML**
     - [[Lists generator]]
 
 ## Extra
 
 1. [[Dependency Injection]]
-1. [[Custom Simplify.Web bootstrapper]]
-1. [[Custom controller response]]
-1. [[Mocking controllers and views]]
-1. [[Authentication]]
-1. [[Custom view model binders]]
-1. [[Custom view model validators]]
+2. [[Custom Simplify.Web bootstrapper]]
+3. [[Custom controller response]]
+4. [[Mocking controllers and views]]
+5. [[Authentication]]
+6. [[Custom view model binders]]
+7. [[Custom view model validators]]
 
 ## Extensions
 
 1. [Simplify.Web.Json](https://github.com/SimplifyNet/Simplify.Web.Json)
-1. [Simplify.Web.Multipart](https://github.com/SimplifyNet/Simplify.Web.Multipart)
-1. [Simplify.Web.MessageBox](https://github.com/SimplifyNet/Simplify.Web.MessageBox)
-1. [Owin.Security.AesDataProtectorProvider](https://github.com/SimplifyNet/Owin.Security.AesDataProtectorProvider)
+2. [Simplify.Web.Multipart](https://github.com/SimplifyNet/Simplify.Web.Multipart)
+3. [Simplify.Web.MessageBox](https://github.com/SimplifyNet/Simplify.Web.MessageBox)
+4. [Owin.Security.AesDataProtectorProvider](https://github.com/SimplifyNet/Owin.Security.AesDataProtectorProvider)
