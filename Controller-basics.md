@@ -1,4 +1,4 @@
-# Controllers basics
+# Controller basics
 
 Simplify.Web has 6 types of controller base classes:
 
@@ -25,9 +25,9 @@ Simplify.Web has 6 types of controller base classes:
 * If a controller does not have any attributes, then it will run on each HTTP request;
 * To set a controller for handling only a specific action and request type, you can use controller attributes from [Simplify.Web.Attributes](https://github.com/SimplifyNet/Simplify.Web/tree/master/src/Simplify.Web/Attributes) namespace.
 
-[Here](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-responses) is the list, description, and examples of available controller responses.
+[Here](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-responses) is the list, description, and examples of available controller responses.
 
-[Here](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-attributes) is the list, description, and examples of available controller attributes.
+[Here](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-attributes) is the list, description, and examples of available controller attributes.
 
 ## The specific controller v1 structure
 
@@ -174,4 +174,4 @@ public class MyController : Controller
 }
 ```
 
-[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Main-Simplify.Web-principles) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-attributes)
+[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Main-Simplify.Web-principles) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-attributes)

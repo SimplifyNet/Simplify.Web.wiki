@@ -1,4 +1,4 @@
-# Controllers responses
+# Controller responses
 
 All default controllers responses can be found in `Simplify.Web.Responses` namespace.
 
@@ -174,4 +174,4 @@ public override ControllerResponse Invoke()
 }
 ```
 
-[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-routing) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-properties)
+[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-routing) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-properties)

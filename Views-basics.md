@@ -40,4 +40,4 @@ public class LoggedUserPanelView : View
 }
 ```
 
-[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-model-binding) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Views-properties)
+[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-model-binding) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Views-properties)

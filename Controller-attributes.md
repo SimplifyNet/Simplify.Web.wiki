@@ -1,4 +1,4 @@
-# Controllers attributes
+# Controller attributes
 
 All controller attributes can be found in the `Simplify.Web.Attributes` namespace.
 
@@ -11,7 +11,7 @@ All controller attributes can be found in the `Simplify.Web.Attributes` namespac
 * `[Patch("route expression")]` - indicates that a controller handles only HTTP PATCH requests with the specified route expression;
 * `[Options("route expression")]` - indicates that a controller handles only HTTP OPTIONS requests with the specified route expression.
 
-[Route expressions description](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-routing)
+[Route expressions description](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-routing)
 
 ## Special attributes
 
@@ -22,4 +22,4 @@ All controller attributes can be found in the `Simplify.Web.Attributes` namespac
 * `[Http403]` - indicates that a controller handles HTTP 403 errors (user is authenticated but does not have access rights);
 * `[Http404]` - indicates that a controller handles HTTP 404 errors (page not found). For example, if a user requests a page with a specified route expression that is not found, then the controller with this attribute will be called.
 
-[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-basics) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-routing)
+[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-basics) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-routing)

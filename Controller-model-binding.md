@@ -1,4 +1,4 @@
-# Controllers model binding
+# Controller model binding
 
 A view model is an object parsed from the request body (for example, a JSON string) or the query string.
 
@@ -127,4 +127,4 @@ For validation, in the overridden `Validate` method, you should throw an excepti
 
 [Full example](https://github.com/SimplifyNet/Simplify.Web/tree/master/src/SampleApps/SampleApp.Classic)
 
-[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-properties) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Views-basics)
+[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-properties) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Views-basics)

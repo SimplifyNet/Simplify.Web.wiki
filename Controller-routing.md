@@ -1,4 +1,4 @@
-# Controllers routing
+# Controller routing
 
 In the `Get`, `Post`, `Put`, `Patch`, and `Delete` controller attributes you can specify how a controller handles the request path.
 
@@ -114,4 +114,4 @@ You can specify multiple dynamic parts in any way:
 * `"/foo/{myvar}/bar/{myvar2:int}"`
 * `"/foo/bar/{myvar}/{myvar2:int}/{myvar3}"`
 
-[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-attributes) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controllers-responses)
+[<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-attributes) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Controller-responses)
