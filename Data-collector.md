@@ -1,9 +1,9 @@
 # Data collector
 
-`DataCollector` is a class that combines all the data of an HTML page in the page construction stage together.
+`DataCollector` is a class that aggregates all the data for an HTML page during the page construction stage.
 
-* All user controllers must put HTML data in it;
-* When the page construction starts, the master template will be loaded, data from the `DataCollector` will be inserted into it and sent to the client;
-* It is recommended to use the respective `Tpl`, `StaticTpl` controller responses instead of `DataCollector` directly.
+* All user controllers must put HTML data into it.
+* When page construction starts, the master template is loaded, data from the `DataCollector` is inserted into it, and the result is sent to the client.
+* It is recommended to use the respective `Tpl` or `StaticTpl` controller responses instead of using `DataCollector` directly.
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Template-factory) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/String-table)
