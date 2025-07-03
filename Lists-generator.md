@@ -1,20 +1,20 @@
 # Lists generator
 
-`ListsGenerator` is the class for HTML `select` control generation. It can generate lists of numbers, years, moths, etc.
+`ListsGenerator` is a class for HTML `select` control generation. It can generate lists of numbers, years, months, etc.
 
 ## Example
 
 ```csharp
-    public class MyController : Controller
+public class MyController : Controller
+{
+    public override ControllerResponse Invoke()
     {
-        public override ControllerResponse Invoke()
-        {
-            // This call will generate HTML "<option>" items list with months which you then can set in your combo boxes
-            var monthsList = Html.ListsGenerator.GenerateMonthsList();
-            someTpl.Set("Items", monthsList);
-            ...
-        }
+        // This call will generate an HTML "<option>" items list with months, which you can then set in your combo boxes
+        var monthsList = Html.ListsGenerator.GenerateMonthsList();
+        someTpl.Set("Items", monthsList);
+        ...
     }
+}
 ```
 
 ## Some template

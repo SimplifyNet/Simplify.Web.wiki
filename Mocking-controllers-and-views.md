@@ -1,10 +1,10 @@
 # Mocking controllers and views
 
-Mocking of views and controllers available by default because all controller base properties are virtual, your can use mocking frameworks such as [Moq](https://github.com/Moq/moq4) to do mocking.
+Mocking of views and controllers is available by default because all controller base properties are virtual. You can use mocking frameworks such as [Moq](https://github.com/Moq/moq4) to do mocking.
 
 ## Mocking example
 
-Testing what default controller returns `StaticTpl` with "Default" template name to load.
+Testing that the default controller returns `StaticTpl` with the "Default" template name to load.
 
 ### Source controller
 
@@ -28,8 +28,8 @@ public class DefaultPageControllerTests
     [Test]
     public void Invoke_Default_MainContentSet()
     {
-        // Assign
-        var c = new Mock<DefaultController> {CallBase = true};
+        // Arrange
+        var c = new Mock<DefaultController> { CallBase = true };
 
         // Act
         var result = c.Object.Invoke();

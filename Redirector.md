@@ -1,18 +1,18 @@
 # Redirector
 
-`Redirector` is the class which providers a client redirection.
+`Redirector` is a class that provides client redirection.
 
-You can redirect client to a specified URL or by specifying a redirection type.
+You can redirect the client to a specified URL or by specifying a redirection type.
 
 ## Available redirection types
 
-* `RedirectUrl` - redirects client to a specified URL: `Redirector.Redirect(RedirectionType.RedirectUrl, "http://someurl")`;
-* `LoginReturnUrl` - redirects client to an URL stored on unauthorized page access after which client was redirected to login page;
-* `PreviousPage` - redirects client to a previous visited page (after each request framework stores current visited URL in a client cookie(until session ends)). If there is no previous page URL, then the client will be redirected to a default page;
+* `RedirectUrl` - redirects the client to a specified URL: `Redirector.Redirect(RedirectionType.RedirectUrl, "http://someurl")`;
+* `LoginReturnUrl` - redirects the client to a URL stored on unauthorized page access after which the client was redirected to the login page;
+* `PreviousPage` - redirects the client to a previously visited page (after each request, the framework stores the current visited URL in a client cookie until the session ends). If there is no previous page URL, then the client will be redirected to a default page;
 * `PreviousPageWithBookmark` - the same as `PreviousPage` but you can also specify a bookmark on that page;
-* `CurrentPage` - redirects client to the current page (refreshes the page);
-* `DefaultPage` - redirects client to the default page (site root).
+* `CurrentPage` - redirects the client to the current page (refreshes the page);
+* `DefaultPage` - redirects the client to the default page (site root).
 
-* It is recommended to use respective `Redirect` controller response instead of `Redirector` directly.
+* It is recommended to use the respective `Redirect` controller response instead of `Redirector` directly.
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Language-manager) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Lists-generator)

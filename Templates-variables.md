@@ -3,15 +3,14 @@
 You can use variables provided by the framework in any HTML templates:
 
 * `{SiteTitle}` - site title from the string table
+* `{SV:SiteUrl}` - site URL
 
-* `{SV:SiteUrl}` - site url
-
-Example: will be `http://mysite.org` if current page link is `http://mysite.org/add/user`
+Example: will be `http://mysite.org` if the current page link is `http://mysite.org/add/user`
 
 * `{~}` - site virtual path
 
-Example: will be `/mysite` if current page link is `http://somedomain.org/mysite/add/user`
-will be empty if current page link is `http://somedomain.org/add/user`
+Example: will be `/mysite` if the current page link is `http://somedomain.org/mysite/add/user`
+Will be empty if the current page link is `http://somedomain.org/add/user`
 
 * `{SV:TemplatesDir}` - templates location
 
@@ -29,11 +28,11 @@ Example: will be `en` if `LanguageManager.Language` is `en`
 
 Example: will be `.en` if `LanguageManager.Language` is `en`
 
-* `{SV:LanguageCultureName}` - Thread.CurrentThread.CurrentCulture culture name
+* `{SV:LanguageCultureName}` - `Thread.CurrentThread.CurrentCulture` culture name
 
 Example: `en-US`
 
-* `{SV:LanguageCultureNameExt}` - Thread.CurrentThread.CurrentCulture culture name with dot
+* `{SV:LanguageCultureNameExt}` - `Thread.CurrentThread.CurrentCulture` culture name with dot
 
 Example: will be `.en-US`
 

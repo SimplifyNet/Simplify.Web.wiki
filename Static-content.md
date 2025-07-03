@@ -1,7 +1,7 @@
 # Static content
 
-Static content is a `*.css`, `*.js`, `*.jpg`, `*.png` or any other files. They are accessing directly without any controllers processing.
+Static content includes `*.css`, `*.js`, `*.jpg`, `*.png`, or any other files. They are accessed directly without any controller processing.
 
-Static content should be places only in specified in [Simplify.Web configuration](https://github.com/SimplifyNet/Simplify.Web/wiki/Simplify.Web-configuration) static content folders.
+Static content should be placed only in the folders specified in [Simplify.Web configuration](https://github.com/SimplifyNet/Simplify.Web/wiki/Simplify.Web-configuration) for static content.
 
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Templates-variables) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Template-factory)

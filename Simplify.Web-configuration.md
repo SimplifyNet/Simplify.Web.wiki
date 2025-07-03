@@ -1,79 +1,78 @@
 # Simplify.Web configuration
 
-You can configure Simplify.Web via `appsettings.json` (be default) configuration file.
+You can configure Simplify.Web via the `appsettings.json` (by default) configuration file.
 
-To configure, just simply create `SimplifyWebSettings` section in your config file:
+To configure, simply create a `SimplifyWebSettings` section in your config file:
 
 ## Possible options
 
-```js
+```json
 {
-    "SimplifyWebSettings":
-    {
-        // Default web-site language (default value is: en)
+    "SimplifyWebSettings": {
+        // Default website language (default value: en)
         "DefaultLanguage": "en",
 
-        // Indicates that language from cookie should be applied for requests, if present (default value is: false)
+        // Indicates that language from cookie should be applied for requests, if present (default: false)
         "AcceptCookieLanguage": true,
 
-        // Indicates that language from HTTP header should be applied for requests, if present (default value is: false)
+        // Indicates that language from HTTP header should be applied for requests, if present (default: false)
         "AcceptHeaderLanguage": true,
 
-        // Default HTML templates path (default value is: Templates)
+        // Default HTML templates path (default: Templates)
         "DefaultTemplatesPath": "MyTemplates/Templates",
 
-        // Indicates what HTML templates files should be loaded from assembly instead of templates folder (default value is: false)
+        // Indicates whether HTML template files should be loaded from assembly instead of templates folder (default: false)
         "LoadTemplatesFromAssembly": true,
 
-        // Default master template file name (default value is: Master.tpl)
+        // Default master template file name (default: Master.tpl)
         "DefaultMasterTemplateFileName": "Master.tpl",
 
-        // Default main content variable name (variable to store current page data, default value is: MainContent)
+        // Default main content variable name (variable to store current page data, default: MainContent)
         "DefaultMainContentVariableName": "MainContent",
 
-        // Default site title variable name (default value is: Title)
+        // Default site title variable name (default: Title)
         "DefaultTitleVariableName": "Title",
 
-        // Default site style name (default value is: Main)
+        // Default site style name (default: Main)
         "DefaultStyle": "Main",
 
-        // Data path (default value is: App_Data)
+        // Data path (default: App_Data)
         "DataPath": "App_Data",
 
-       // Indicates whether Simplify.Web static files processing is enabled or controllers requests should be processed only (default value is: false)
+        // Indicates whether Simplify.Web static files processing is enabled or only controller requests should be processed (default: false)
         "StaticFilesEnabled": true,
 
-        // Allowed static files paths (default value is: styles, scripts, images, content, fonts)
+        // Allowed static files paths (default: styles, scripts, images, content, fonts)
         "StaticFilesPaths": "content, scripts, images",
 
-        // String table files (default value is: StringTable.xml)
+        // String table files (default: StringTable.xml)
         "StringTableFiles": "Titles.xml, Messages.xml",
 
-        // Indicates what framework should not automatically set a site title (default value is: false)
+        // Indicates whether the framework should not automatically set a site title (default: false)
         "DisableAutomaticSiteTitleSet": true,
 
-        // Indicates what exception details should not be shown in case when framework catches and displays any exception (default value is: false)
+        // Indicates whether exception details should not be shown when the framework catches and displays any exception (default: false)
         "HideExceptionDetails": true,
 
-        // Indicates whether Simplify.Web HTTP 500 error page should be displayed in dark style (default value is: false)
+        // Indicates whether the Simplify.Web HTTP 500 error page should be displayed in dark style (default: false)
         "ErrorPageDarkStyle": true,
 
-        // Enables HTML templates in-memory cache (default value is: false)
+        // Enables HTML templates in-memory cache (default: false)
         "TemplatesMemoryCache": true,
 
-        // Enables string table in-memory cache (default value is: false)
+        // Enables string table in-memory cache (default: false)
         "StringTableMemoryCache": true,
 
-        // Enables static files in-memory cache (default value is: false)
+        // Enables static files in-memory cache (default: false)
         "StaticFilesMemoryCache": true,
 
-        // Globally disables file read caching (default value is: false)
+        // Globally disables file read caching (default: false)
         "DisableFileReaderCache": true,
 
-        // Enables the performance measurements (default value is: false).
+        // Enables performance measurements (default: false)
         "MeasurementsEnabled": true,
 
-        // Logs HTTP requests info to the console (default value is: false)
+        // Logs HTTP request info to the console (default: false)
         "ConsoleTracing": true
     }
 }
