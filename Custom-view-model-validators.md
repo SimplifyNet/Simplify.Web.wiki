@@ -14,7 +14,7 @@ A validator should be derived from the `IModelValidator` interface.
 ```csharp
 public class MyModelValidator : IModelValidator
 {
-    public void Validate<T>(T model)
+    public void Validate<T>(T model, IDIResolver resolver)
     {
         // Validation logic
     }

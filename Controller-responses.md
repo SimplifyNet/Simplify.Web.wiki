@@ -113,12 +113,12 @@ public override ControllerResponse Invoke()
 
 ## Json
 
-Sends a JSON to the client and HTML page will not be generated.
+Sends a JSON to the client and HTML page will not be generated. The object to serialize is required.
 
 ```csharp
 public override ControllerResponse Invoke()
 {
-    return Json();
+    return Json(myObject);
 }
 ```
 
@@ -157,9 +157,9 @@ public override ControllerResponse Invoke()
 
 ```
 
-## Json
+## Json serializers
 
-There are two types of JSON Responses: [built-in](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Responses/Json.cs) using `System.Text.Json` and external, using `Newtonsoft.Json`, there external version live in it's own [repository](https://github.com/SimplifyNet/Simplify.Web.Json)
+There are two types of JSON responses: the [built-in](https://github.com/SimplifyNet/Simplify.Web/blob/master/src/Simplify.Web/Responses/Json.cs) one using `System.Text.Json`, and an external one using `Newtonsoft.Json`. The external version lives in its own [repository](https://github.com/SimplifyNet/Simplify.Web.Json).
 
 ## Aliases
 

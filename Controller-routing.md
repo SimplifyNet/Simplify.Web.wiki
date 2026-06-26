@@ -98,7 +98,10 @@ On request like "http://mywebsite.com/some-request/str/true/5", `foo` parameter 
 
 * `string`
 * `int`
+* `long`
 * `decimal`
+* `float`
+* `double`
 * `bool`
 * `string[]`
 * `int[]`

@@ -51,7 +51,7 @@ To configure, simply create a `SimplifyWebSettings` section in your config file:
         // Indicates whether the framework should not automatically set a site title (default: false)
         "DisableAutomaticSiteTitleSet": true,
 
-        // Indicates whether exception details should not be shown when the framework catches and displays any exception (default: false)
+        // Indicates whether exception details should not be shown when the framework catches and displays any exception (default: true, so stack traces and exception messages are not leaked to anonymous users in production)
         "HideExceptionDetails": true,
 
         // Indicates whether the Simplify.Web HTTP 500 error page should be displayed in dark style (default: false)

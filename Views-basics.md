@@ -13,7 +13,7 @@ public class LoggedUserPanelView : View
 {
     public async Task<ITemplate> Get(string userName)
     {
-        var tpl = await TemplateFactory.Load("Shared/LoginPanel/LoggedUserPanel");
+        var tpl = await TemplateFactory.LoadAsync("Shared/LoginPanel/LoggedUserPanel");
         tpl.Add("UserName", userName);
         return tpl;
     }
@@ -29,8 +29,8 @@ public class LoggedUserPanelView : View
 {
     public async Task<ITemplate> Get(string userName)
     {
-        var tpl = await TemplateFactory.Load("Shared/LoginPanel/LoggedUserPanel");
-        tpl.Add("SomePanel", GetView<SomePanel>().Get());
+        var tpl = await TemplateFactory.LoadAsync("Shared/LoginPanel/LoggedUserPanel");
+        tpl.Add("SomePanel", await GetView<SomePanelView>().Get());
         return tpl;
     }
 }

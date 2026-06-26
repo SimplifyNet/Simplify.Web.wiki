@@ -3,26 +3,19 @@
 To use a custom view model binder, you should register it using `HttpModelHandler.RegisterModelBinder`. It will be added to the binders pipeline, and you should also register it in the IOC container: `DIContainer.Current.Register<MyModelBinder>`.
 
 ```csharp
-public class Startup
-{
-    public void Configuration(IAppBuilder app)
-    {
-        ...
+// Program.cs
 
-        HttpModelHandler.RegisterModelBinder<MyModelBinder>();
+...
 
-        app.UseSimplifyWeb();
-    }
+// Register the binder in the IOC container
+DIContainer.Current.Register<MyModelBinder>(LifetimeType.Singleton);
 
-    public void ConfigureServices(IServiceCollection services)
-    {
-        ...
+// Add the binder to the binders pipeline
+HttpModelHandler.RegisterModelBinder<MyModelBinder>();
 
-        DIContainer.Current.Register<MyModelBinder>(LifetimeType.Singleton);
+...
 
-        ...
-    }
-}
+app.UseSimplifyWeb();
 ```
 
 A binder should be derived from the `IModelBinder` interface.

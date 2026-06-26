@@ -63,22 +63,22 @@ For a JSON type of data, you can use the [JSON serializer](https://github.com/Si
 
 ### Property types
 
-Supported view model property types by default: `string`, `bool`, `bool?`, `int`, `int?`, `decimal`, `decimal?`, `DateTime`, `DateTime?`, `long`, `long?`.
+Supported view model property types by default: `string`, `bool`, `bool?`, `int`, `int?`, `decimal`, `decimal?`, `DateTime`, `DateTime?`, `long`, `long?`, and enum types.
 
-For `DateTime` serialization, you can use the `DateTimeFormat` attribute.
-With this attribute, you can specify the `DateTime` source data format, for example: `[DateTimeFormat("dd.MM.yyyy Hh:mm")]`
+For `DateTime` serialization, you can use the `Format` attribute (from the `Simplify.Web.Model.Binding.Attributes` namespace).
+With this attribute, you can specify the source data format, for example: `[Format("dd.MM.yyyy Hh:mm")]`
 
 ### Property validation
 
-All validation attributes can be found in the `Simplify.Web.ModelBinding.Attributes` namespace.
+All validation attributes can be found in the `Simplify.Web.Model.Validation.Attributes` namespace.
 
 Available property validation attributes by default:
 
 * `[Required]` - indicates that the field is required (can be set for any supported field types);
 * `[MaxLength(5)]` - specifies string property maximum length;
 * `[MinLength(2)]` - specifies string property minimum length;
-* `[EMailAttribute(2)]` - string property should be a valid e-mail address;
-* `[Regex(^[a-zA-Z]+$)]` - string property should match the specified regular expression;
+* `[EMail]` - string property should be a valid e-mail address;
+* `[Regex("^[a-zA-Z]+$")]` - string property should match the specified regular expression;
 * `[Max(5)]` - specifies numerical property maximum value;
 * `[Min(5)]` - specifies numerical property minimum value;
 * `[Range(1, 5)]` - specifies numerical property range of allowed values;
@@ -123,7 +123,7 @@ public class LoginViewModel
 
 You can create your own custom validation attribute by inheriting from `Simplify.Web.Model.Validation.Attributes.ValidationAttribute`.
 
-For validation, in the overridden `Validate` method, you should throw an exception if the `object value` parameter is invalid.
+For validation, in the overridden `Validate(object? value, PropertyInfo propertyInfo, IDIResolver resolver)` method, you should throw an exception if the `value` parameter is invalid.
 
 [Full example](https://github.com/SimplifyNet/Simplify.Web/tree/master/src/SampleApps/SampleApp.Classic)
 

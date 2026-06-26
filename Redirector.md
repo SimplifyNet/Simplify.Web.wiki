@@ -6,7 +6,7 @@ You can redirect the client to a specified URL or by specifying a redirection ty
 
 ## Available redirection types
 
-* `RedirectUrl` - redirects the client to a specified URL: `Redirector.Redirect(RedirectionType.RedirectUrl, "http://someurl")`;
+* `RedirectUrl` - redirects the client to the URL previously stored in the `Redirector.RedirectUrl` property. To redirect directly to a URL, use the string overload instead: `Redirector.Redirect("http://someurl")`;
 * `LoginReturnUrl` - redirects the client to a URL stored on unauthorized page access after which the client was redirected to the login page;
 * `PreviousPage` - redirects the client to a previously visited page (after each request, the framework stores the current visited URL in a client cookie until the session ends). If there is no previous page URL, then the client will be redirected to a default page;
 * `PreviousPageWithBookmark` - the same as `PreviousPage` but you can also specify a bookmark on that page;
