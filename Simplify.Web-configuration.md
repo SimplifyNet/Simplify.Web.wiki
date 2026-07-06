@@ -73,7 +73,10 @@ To configure, simply create a `SimplifyWebSettings` section in your config file:
         "MeasurementsEnabled": true,
 
         // Logs HTTP request info to the console (default: false)
-        "ConsoleTracing": true
+        "ConsoleTracing": true,
+
+        // Max request body size in bytes (default: 104857600, i.e. 100 MB)
+        "MaxRequestBodySize": 104857600
     }
 }
 ```
