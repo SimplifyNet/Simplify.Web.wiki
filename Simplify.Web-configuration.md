@@ -76,7 +76,12 @@ To configure, simply create a `SimplifyWebSettings` section in your config file:
         "ConsoleTracing": true,
 
         // Max request body size in bytes (default: 104857600, i.e. 100 MB)
-        "MaxRequestBodySize": 104857600
+        "MaxRequestBodySize": 104857600,
+
+        // Enables the automatic previous-page URL tracking cookie (default: false).
+        // Set to true to start storing the current page URL as the "previous page"
+        // cookie after each normal page request (useful for "back to previous page" redirects).
+        "EnablePreviousPageUrlUpdate": true
     }
 }
 ```

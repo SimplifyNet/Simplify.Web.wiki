@@ -15,4 +15,16 @@ You can redirect the client to a specified URL or by specifying a redirection ty
 
 * It is recommended to use the respective `Redirect` controller response instead of `Redirector` directly.
 
+## Configuration
+
+The automatic previous-page URL tracking (storing the current URL in a cookie after each request) is **disabled by default**. It can be enabled via the `EnablePreviousPageUrlUpdate` setting in `SimplifyWebSettings`:
+
+```json
+{
+    "SimplifyWebSettings": {
+        "EnablePreviousPageUrlUpdate": true
+    }
+}
+```
+
 [<< Previous page](https://github.com/SimplifyNet/Simplify.Web/wiki/Language-manager) [Next page >>](https://github.com/SimplifyNet/Simplify.Web/wiki/Lists-generator)
