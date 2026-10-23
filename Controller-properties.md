@@ -6,7 +6,7 @@ In addition to [controller responses](https://github.com/SimplifyNet/Simplify.We
 * [Context](https://github.com/SimplifyNet/Simplify.Web/wiki/Web-context) - wrapper for Microsoft Context, Response, Request, query string, form data, and properties to get current URLs
 * [DataCollector](https://github.com/SimplifyNet/Simplify.Web/wiki/Data-collector) - framework HTML page data collector
 * [TemplateFactory](https://github.com/SimplifyNet/Simplify.Web/wiki/Template-factory) - HTML templates loader
-* [StringTable](https://github.com/SimplifyNet/Simplify.Web/wiki/String-table) - dynamic object for accessing string table items
+* [StringTable](https://github.com/SimplifyNet/Simplify.Web/wiki/String-table) - accessing string table items: dynamic object for controller v1, `IDictionary<string, string?>` for controller v2
 * [StringTableManager](https://github.com/SimplifyNet/Simplify.Web/wiki/String-table) - string table module itself
 * [Environment](https://github.com/SimplifyNet/Simplify.Web/wiki/Environment) - current request framework properties/environment variables (current templates path, data paths, etc.)
 * [FileReader](https://github.com/SimplifyNet/Simplify.Web/wiki/File-reader) - file reader from data folder
